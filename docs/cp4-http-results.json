@@ -1,0 +1,279 @@
+{
+  "timestamp": "2026-12-01T16:26:51.926Z",
+  "mode": "Actual Express HTTP application; read-only stored-order checks, then in-memory persistence for checkout POSTs",
+  "storedOrders": [
+    {
+      "id": 1001,
+      "subtotal": 610,
+      "discount": 0,
+      "tax": 66.9,
+      "total": 676.9,
+      "matched": true
+    },
+    {
+      "id": 1002,
+      "subtotal": 1020,
+      "discount": 102,
+      "tax": 45.9,
+      "total": 963.9,
+      "matched": true
+    },
+    {
+      "id": 1003,
+      "subtotal": 400,
+      "discount": 50,
+      "tax": 49.35,
+      "total": 399.35,
+      "matched": true
+    },
+    {
+      "id": 1004,
+      "subtotal": 2240,
+      "discount": 150,
+      "tax": 104.5,
+      "total": 2194.5,
+      "matched": true
+    },
+    {
+      "id": 1005,
+      "subtotal": 1000,
+      "discount": 50,
+      "tax": 91.96,
+      "total": 1041.96,
+      "matched": true
+    },
+    {
+      "id": 1006,
+      "subtotal": 1210,
+      "discount": 60.5,
+      "tax": 155.61,
+      "total": 1305.11,
+      "matched": true
+    },
+    {
+      "id": 1007,
+      "subtotal": 1280,
+      "discount": 0,
+      "tax": 127,
+      "total": 1407,
+      "matched": true
+    },
+    {
+      "id": 1008,
+      "subtotal": 500,
+      "discount": 0,
+      "tax": 90,
+      "total": 590,
+      "matched": true
+    }
+  ],
+  "checkoutCases": [
+    {
+      "name": "mixed 5%, 12%, 18% GST",
+      "subtotal": 1040,
+      "discount": 0,
+      "tax": 88.4,
+      "total": 1128.4,
+      "rates": [
+        5,
+        12,
+        18
+      ],
+      "httpStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "SAVE10 cap",
+      "subtotal": 2240,
+      "discount": 150,
+      "tax": 104.5,
+      "total": 2194.5,
+      "rates": [
+        5
+      ],
+      "httpStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "WELCOME cap",
+      "subtotal": 4480,
+      "discount": 100,
+      "tax": 219,
+      "total": 4599,
+      "rates": [
+        5
+      ],
+      "httpStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "WHOLESALE15 cap",
+      "subtotal": 4480,
+      "discount": 400,
+      "tax": 204,
+      "total": 4284,
+      "rates": [
+        5
+      ],
+      "httpStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "FLAT50 mixed slabs",
+      "subtotal": 400,
+      "discount": 50,
+      "tax": 49.35,
+      "total": 399.35,
+      "rates": [
+        12,
+        18
+      ],
+      "httpStatus": 201,
+      "passed": true
+    }
+  ],
+  "baseUrl": "http://127.0.0.1:65115",
+  "reconciliation": {
+    "totalChecked": 8,
+    "mismatchCount": 0,
+    "totalDelta": 0,
+    "rows": [
+      {
+        "orderId": 1001,
+        "date": "28/12/2021",
+        "customer": "Meera Joshi",
+        "coupon": "",
+        "ledgerSubtotal": 610,
+        "ledgerDiscount": 0,
+        "ledgerTax": 66.9,
+        "ledgerTotal": 676.9,
+        "invoiceDiscount": 0,
+        "invoiceTax": 66.9,
+        "invoiceTotal": 676.9,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 1002,
+        "date": "05/01/2022",
+        "customer": "Anil Kulkarni",
+        "coupon": "SAVE10",
+        "ledgerSubtotal": 1020,
+        "ledgerDiscount": 102,
+        "ledgerTax": 45.9,
+        "ledgerTotal": 963.9,
+        "invoiceDiscount": 102,
+        "invoiceTax": 45.9,
+        "invoiceTotal": 963.9,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 1003,
+        "date": "14/01/2022",
+        "customer": "Walk-in",
+        "coupon": "FLAT50",
+        "ledgerSubtotal": 400,
+        "ledgerDiscount": 50,
+        "ledgerTax": 49.35,
+        "ledgerTotal": 399.35,
+        "invoiceDiscount": 50,
+        "invoiceTax": 49.35,
+        "invoiceTotal": 399.35,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 1004,
+        "date": "30/01/2022",
+        "customer": "Kalyani Foods (Wholesale)",
+        "coupon": "SAVE10",
+        "ledgerSubtotal": 2240,
+        "ledgerDiscount": 150,
+        "ledgerTax": 104.5,
+        "ledgerTotal": 2194.5,
+        "invoiceDiscount": 150,
+        "invoiceTax": 104.5,
+        "invoiceTotal": 2194.5,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 1005,
+        "date": "02/02/2022",
+        "customer": "Priya Nair",
+        "coupon": "FLAT50",
+        "ledgerSubtotal": 1000,
+        "ledgerDiscount": 50,
+        "ledgerTax": 91.96,
+        "ledgerTotal": 1041.96,
+        "invoiceDiscount": 50,
+        "invoiceTax": 91.96,
+        "invoiceTotal": 1041.96,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 1006,
+        "date": "18/02/2022",
+        "customer": "Meera Joshi",
+        "coupon": "WELCOME",
+        "ledgerSubtotal": 1210,
+        "ledgerDiscount": 60.5,
+        "ledgerTax": 155.61,
+        "ledgerTotal": 1305.11,
+        "invoiceDiscount": 60.5,
+        "invoiceTax": 155.61,
+        "invoiceTotal": 1305.11,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 1007,
+        "date": "04/03/2022",
+        "customer": "Suresh Deshmukh",
+        "coupon": "",
+        "ledgerSubtotal": 1280,
+        "ledgerDiscount": 0,
+        "ledgerTax": 127,
+        "ledgerTotal": 1407,
+        "invoiceDiscount": 0,
+        "invoiceTax": 127,
+        "invoiceTotal": 1407,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 1008,
+        "date": "15/03/2022",
+        "customer": "Walk-in",
+        "coupon": "",
+        "ledgerSubtotal": 500,
+        "ledgerDiscount": 0,
+        "ledgerTax": 90,
+        "ledgerTotal": 590,
+        "invoiceDiscount": 0,
+        "invoiceTax": 90,
+        "invoiceTotal": 590,
+        "delta": 0,
+        "matched": true
+      }
+    ]
+  },
+  "inMemoryWrites": 5,
+  "databaseHashes": [
+    {
+      "path": "D:\\Codex-Workshop\\shopledger-legacy-workshop\\data\\db.json",
+      "before": "378042acaef84300a04a1b6ea043a3e279ed0969d76dc1f9deffd91d095ceb49",
+      "after": "378042acaef84300a04a1b6ea043a3e279ed0969d76dc1f9deffd91d095ceb49",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\top2g\\AppData\\Local\\Temp\\shopledger-cp4-b337b4c1433643f99275d5ebf3de325d\\app\\data\\db.json",
+      "before": "378042acaef84300a04a1b6ea043a3e279ed0969d76dc1f9deffd91d095ceb49",
+      "after": "378042acaef84300a04a1b6ea043a3e279ed0969d76dc1f9deffd91d095ceb49",
+      "unchanged": true
+    }
+  ],
+  "result": "PASS"
+}

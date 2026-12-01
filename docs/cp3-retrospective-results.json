@@ -1,0 +1,41 @@
+{
+  "checkout-characterization-retrospective": {
+    "command": "node --test --test-reporter=tap --test-name-pattern=^checkout: tests/invoice.test.js",
+    "exitCode": 0,
+    "totals": [
+      "# tests 12",
+      "# pass 12",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0"
+    ],
+    "failures": []
+  },
+  "ticket1-regressions-retrospective": {
+    "command": "node --test --test-reporter=tap",
+    "exitCode": 1,
+    "totals": [
+      "# tests 28",
+      "# pass 16",
+      "# fail 12",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0"
+    ],
+    "failures": [
+      "not ok 2 - invoice: mixed 5%, 12%, and 18% HSN slabs without a coupon",
+      "not ok 4 - invoice: SAVE10 discounts the pre-tax subtotal before GST",
+      "not ok 6 - invoice: SAVE10 respects its 150 rupee cap",
+      "not ok 8 - invoice: FLAT50 is allocated proportionally across mixed slabs",
+      "not ok 10 - invoice: a coupon below its minimum subtotal gives no discount",
+      "not ok 12 - invoice: an inactive coupon gives no discount",
+      "not ok 16 - invoice: coupon codes are normalized",
+      "not ok 20 - invoice: explicit zero, decimal, and percentage GST rates override HSN",
+      "not ok 22 - invoice: GST is rounded per line before summing",
+      "not ok 25 - all stored orders agree with checkout and invoice calculations",
+      "not ok 26 - GST reconciliation reports no mismatches for the stored orders",
+      "not ok 27 - printable invoice shows the capped discount, HSN GST and matching total"
+    ]
+  }
+}
